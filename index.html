@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#991b1b" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Званый ужин у Вики • Пятница, 11 декабря</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fffaf0;
+      --bg-warm: #fef3c7;
+      --card-paper: rgba(255, 253, 247, 0.97);
+      --crimson: #991b1b;
+      --crimson-bright: #dc2626;
+      --pasta-gold: #eab308;
+      --pasta-amber: #d97706;
+      --basil: #15803d;
+      --espresso: #1c1917;
+      --stone: #57534e;
+      --border-warm: rgba(180, 83, 9, 0.18);
+      --shadow-card: 0 14px 36px rgba(120, 53, 15, 0.09), 0 3px 10px rgba(28, 25, 23, 0.05);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100%;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--espresso);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(254, 240, 138, 0.62) 0%, transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(254, 202, 202, 0.42) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(253, 230, 138, 0.55) 0%, transparent 46%),
+        var(--bg-cream);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ==================== BACKGROUND SCATTERED PASTA ==================== */
+    .pasta-bg-layer,
+    .pasta-burst-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .pasta-bg-layer {
+      z-index: 1;
+    }
+
+    .pasta-burst-layer {
+      z-index: 60;
+    }
+
+    .bg-pasta-piece {
+      position: absolute;
+      opacity: 0.46;
+      animation: pastaBob ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes pastaBob {
+      0% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+      100% { transform: translateY(-8px) rotate(calc(var(--rot, 0deg) + 8deg)); }
+    }
+
+    .burst-pasta {
+      position: fixed;
+      pointer-events: none;
+      animation: burstDrop 1.5s cubic-bezier(0.16, 0.85, 0.44, 1) forwards;
+    }
+
+    @keyframes burstDrop {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.75) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx, 0px), var(--ty, 140px)) scale(1.15) rotate(var(--tr, 180deg));
+      }
+    }
+
+    /* ==================== TV SHOW TOP TICKER ==================== */
+    .tv-ticker {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--crimson);
+      color: #fffbeb;
+      border-bottom: 3px solid var(--pasta-gold);
+      box-shadow: 0 4px 16px rgba(153, 27, 27, 0.22);
+    }
+
+    .tv-ticker-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .tv-live-badge {
+      background: #fffbeb;
+      color: var(--crimson);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .tv-ticker-text {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* ==================== LAYOUT & PAPER CARDS ==================== */
+    .page-wrap {
+      position: relative;
+      z-index: 3;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 24px 16px 44px;
+    }
+
+    .paper-card {
+      position: relative;
+      background: var(--card-paper);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ==================== HEADER CARD ==================== */
+    .show-header {
+      padding: 34px 28px 34px;
+      text-align: center;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .corner-pasta {
+      position: absolute;
+      z-index: 1;
+      width: 108px;
+      height: 108px;
+      pointer-events: none;
+      opacity: 0.88;
+    }
+
+    .corner-pasta-tl {
+      top: -10px;
+      left: -10px;
+    }
+
+    .corner-pasta-tr {
+      top: -10px;
+      right: -10px;
+    }
+
+    .corner-pasta-bl {
+      bottom: -14px;
+      left: -12px;
+    }
+
+    .corner-pasta-br {
+      bottom: -16px;
+      right: -12px;
+    }
+
+    .show-emblem {
+      position: relative;
+      z-index: 2;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 12px;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .show-emblem:hover {
+      transform: scale(1.07) rotate(-4deg);
+    }
+
+    .emblem-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 6px 12px rgba(153, 27, 27, 0.14));
+    }
+
+    .show-kicker {
+      position: relative;
+      z-index: 2;
+      font-size: 0.79rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+
+    .show-title {
+      position: relative;
+      z-index: 2;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.95rem, 4.4vw, 2.95rem);
+      line-height: 1.1;
+      margin: 0 0 16px;
+      color: var(--espresso);
+    }
+
+    .event-meta-pills {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .meta-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid rgba(180, 83, 9, 0.22);
+      background: #fffbeb;
+      color: #78350f;
+    }
+
+    .pill-place {
+      background: #f0fdf4;
+      border-color: rgba(21, 128, 61, 0.24);
+      color: #166534;
+    }
+
+    .host-promise {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+      margin: 0 auto 20px;
+      font-size: 0.98rem;
+      line-height: 1.58;
+      color: var(--stone);
+    }
+
+    .host-promise strong {
+      color: var(--espresso);
+    }
+
+    /* UPPERCASE DISCLAIMER (LARGE & PROMINENT) */
+    .disclaimer-banner {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      max-width: 640px;
+      padding: 16px 22px;
+      border-radius: 18px;
+      background: var(--espresso);
+      color: #fef08a;
+      border: 2.5px solid var(--pasta-gold);
+      box-shadow: 0 12px 28px rgba(28, 25, 23, 0.24);
+    }
+
+    .disclaimer-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #fca5a5;
+      text-transform: uppercase;
+    }
+
+    .disclaimer-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .disclaimer-text {
+      font-size: clamp(1rem, 2.8vw, 1.34rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    /* ENTRY POPUP DISCLAIMER */
+    .entry-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(28, 25, 23, 0.76);
+      backdrop-filter: blur(6px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .entry-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      padding: 28px 24px 26px;
+      border-radius: 26px;
+      background: var(--espresso);
+      color: #fffbeb;
+      border: 3px solid var(--pasta-gold);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      overflow: hidden;
+      animation: modalPopIn 0.34s var(--ease) forwards;
+    }
+
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .entry-modal-pasta {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 90px;
+      height: 90px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .entry-modal-badge {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: #fffbeb;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .entry-modal-title {
+      margin: 0 0 12px;
+      font-size: clamp(1.38rem, 4.6vw, 1.85rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      color: #fef08a;
+      text-transform: uppercase;
+    }
+
+    .entry-modal-desc {
+      margin: 0 0 20px;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: #e7e5e4;
+    }
+
+    .entry-modal-btn {
+      width: 100%;
+      min-height: 50px;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 22px;
+      background: var(--crimson-bright);
+      color: #fffbeb;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(220, 38, 38, 0.35);
+      transition: transform 0.2s var(--ease), background 0.2s;
+    }
+
+    .entry-modal-btn:hover {
+      background: #b91c1c;
+      transform: translateY(-1px);
+    }
+
+    /* ==================== PASTA GARLAND DIVIDER ==================== */
+    .pasta-garland {
+      width: 100%;
+      height: 36px;
+      margin: 4px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pasta-garland svg {
+      width: 100%;
+      max-width: 680px;
+      height: 100%;
+    }
+
+    /* ==================== VIEW SWITCHING ==================== */
+    .view-panel {
+      display: none;
+      animation: fadeUp 0.36s var(--ease) forwards;
+    }
+
+    .view-panel.is-active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== GUEST SELECTION GRID ==================== */
+    .section-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.45rem;
+      margin: 0;
+    }
+
+    .section-hint {
+      font-size: 0.85rem;
+      color: var(--stone);
+      font-weight: 600;
+    }
+
+    .guests-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .guest-card {
+      text-align: left;
+      padding: 22px 22px 20px;
+      min-height: 126px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.24s var(--ease), border-color 0.24s, box-shadow 0.24s;
+      overflow: hidden;
+    }
+
+    .guest-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--crimson);
+      box-shadow: 0 20px 40px rgba(153, 27, 27, 0.14);
+    }
+
+    .guest-card:active {
+      transform: scale(0.985);
+    }
+
+    .guest-pasta-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #fffbeb;
+      border: 1px solid rgba(217, 119, 6, 0.24);
+      display: grid;
+      place-items: center;
+      padding: 5px;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .guest-card:hover .guest-pasta-badge {
+      transform: rotate(10deg) scale(1.08);
+    }
+
+    .guest-pasta-badge svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .card-spaghetti-accent {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      width: 80px;
+      height: 40px;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .guest-meta {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+    }
+
+    .guest-name {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--espresso);
+    }
+
+    .guest-cta {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--pasta-amber);
+    }
+
+    .guest-card:hover .guest-cta {
+      color: var(--crimson);
+    }
+
+    /* ==================== PERSONAL INVITATION CARD ==================== */
+    .invite-card {
+      padding: 28px 30px 30px;
+      border: 2px solid rgba(217, 119, 6, 0.35);
+      overflow: hidden;
+    }
+
+    .invite-pasta-corner-tr {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 82px;
+      height: 82px;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    .invite-tv-strip {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      padding-right: 48px;
+      border-bottom: 1px solid rgba(180, 83, 9, 0.14);
+      margin-bottom: 18px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--crimson);
+    }
+
+    .invite-score {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .invite-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .invite-reminder-cap {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 4px;
+    }
+
+    .invite-guest-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.8rem, 3.6vw, 2.35rem);
+      margin: 0;
+      color: var(--espresso);
+    }
+
+    .invite-time-badge {
+      padding: 9px 16px;
+      border-radius: 14px;
+      background: var(--crimson);
+      color: #fffbeb;
+      font-size: 0.94rem;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(153, 27, 27, 0.22);
+    }
+
+    .invite-divider {
+      margin: 18px 0;
+      height: 24px;
+    }
+
+    .invite-divider svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .invite-message {
+      font-size: 1.05rem;
+      line-height: 1.68;
+      color: var(--espresso);
+      margin: 0 0 20px;
+    }
+
+    .invite-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 22px;
+    }
+
+    .highlight-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #fffbeb;
+      border: 1px solid rgba(217, 119, 6, 0.28);
+      color: #78350f;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .highlight-chip.is-special {
+      background: #fef2f2;
+      border-color: rgba(153, 27, 27, 0.25);
+      color: var(--crimson);
+    }
+
+    .invite-footer-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: #f0fdf4;
+      border: 1px solid rgba(21, 128, 61, 0.22);
+      color: #166534;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .rsvp-stamp {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 16px;
+      border: 2.5px solid var(--basil);
+      border-radius: 10px;
+      color: var(--basil);
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      transform: rotate(-1.5deg);
+      background: #f0fdf4;
+    }
+
+    .invite-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      min-height: 48px;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--crimson);
+      color: #fffbeb;
+      box-shadow: 0 8px 20px rgba(153, 27, 27, 0.24);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #7f1d1d;
+    }
+
+    .btn-secondary {
+      border: 1.5px solid rgba(180, 83, 9, 0.3);
+      background: #fffbeb;
+      color: var(--espresso);
+    }
+
+    .btn-secondary:hover {
+      background: #fef3c7;
+    }
+
+    .footer-note {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 0 16px 30px;
+      font-size: 0.8rem;
+      color: var(--stone);
+    }
+
+    /* ==================== RESPONSIVE (MOBILE-FIRST TUNING) ==================== */
+    @media (max-width: 640px) {
+      .page-wrap {
+        padding: 14px 12px 34px;
+      }
+      .show-header {
+        padding: 26px 16px 38px;
+      }
+      .corner-pasta {
+        width: 72px;
+        height: 72px;
+      }
+      .corner-pasta-bl {
+        bottom: -18px;
+        left: -12px;
+      }
+      .corner-pasta-br {
+        bottom: -18px;
+        right: -12px;
+      }
+      .guests-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .invite-card {
+        padding: 22px 16px 24px;
+      }
+      .invite-tv-strip {
+        padding-right: 36px;
+      }
+      .invite-actions {
+        flex-direction: column;
+      }
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        text-align: center;
+      }
+      .disclaimer-banner {
+        width: 100%;
+        padding: 14px 14px;
+      }
+      .disclaimer-text {
+        font-size: 0.96rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Scattered Background Pasta Layer (Спагетти, фарфалле, рожки, пенне, фузилли, равиоли) -->
+  <div id="pasta-bg-layer" class="pasta-bg-layer" aria-hidden="true"></div>
+
+  <!-- Celebratory Pasta Confetti Container -->
+  <div id="pasta-burst-layer" class="pasta-burst-layer" aria-hidden="true"></div>
+
+  <!-- TV Broadcast Top Ticker -->
+  <div class="tv-ticker">
+    <div class="tv-ticker-inner">
+      <span class="tv-live-badge">● ЭФИР • ЗВАНЫЙ УЖИН</span>
+      <span class="tv-ticker-text">СПЕЦВЫПУСК У ВИКИ НА ХАТЕ • ПЯТНИЦА 11 ДЕКАБРЯ • СБОР В 18:00 • БУДЕТ ВКУСНО</span>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <!-- Hero Show Banner -->
+    <header class="show-header paper-card">
+      <!-- 4-corner pasta decorations -->
+      <svg class="corner-pasta corner-pasta-tl" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M8 100 C28 55, 62 72, 85 20" stroke="#EAB308" stroke-width="5" fill="none" stroke-linecap="round" />
+        <path d="M18 110 C42 68, 72 82, 102 32" stroke="#FACC15" stroke-width="4.5" fill="none" stroke-linecap="round" />
+        <path d="M6 82 C34 44, 52 54, 72 10" stroke="#D97706" stroke-width="4" fill="none" stroke-linecap="round" />
+        <g transform="translate(82 78) rotate(-22)">
+          <path d="M-14 -8 L0 -3 L14 -8 L11 0 L14 8 L0 3 L-14 8 L-11 0 Z" fill="#F59E0B" stroke="#B45309" stroke-width="1.2" />
+        </g>
+      </svg>
+
+      <svg class="corner-pasta corner-pasta-tr" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M112 94 C88 52, 56 68, 34 16" stroke="#EAB308" stroke-width="4.8" fill="none" stroke-linecap="round" />
+        <path d="M100 108 C76 66, 48 80, 20 28" stroke="#FDE047" stroke-width="4" fill="none" stroke-linecap="round" />
+        <g transform="translate(32 76) rotate(24)">
+          <rect x="-14" y="-6" width="28" height="12" rx="4" fill="#F59E0B" stroke="#B45309" stroke-width="1.3" />
+          <line x1="-6" y1="-6" x2="-6" y2="6" stroke="#FEF08A" stroke-width="1.4" />
+          <line x1="2" y1="-6" x2="2" y2="6" stroke="#FEF08A" stroke-width="1.4" />
+        </g>
+      </svg>
+
+      <svg class="corner-pasta corner-pasta-bl" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M10 18 C32 62, 62 48, 86 104" stroke="#EAB308" stroke-width="4.8" fill="none" stroke-linecap="round" />
+        <path d="M22 8 C46 50, 74 36, 102 92" stroke="#FACC15" stroke-width="4" fill="none" stroke-linecap="round" />
+        <rect x="74" y="22" width="22" height="22" rx="5" fill="#FBBF24" stroke="#B45309" stroke-width="1.5" stroke-dasharray="3 2" transform="rotate(-14 85 33)" />
+      </svg>
+
+      <svg class="corner-pasta corner-pasta-br" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M112 20 C90 64, 58 48, 34 100" stroke="#EAB308" stroke-width="5" fill="none" stroke-linecap="round" />
+        <path d="M102 10 C78 52, 46 38, 18 88" stroke="#FACC15" stroke-width="4.5" fill="none" stroke-linecap="round" />
+        <path d="M22 30 A14 14 0 0 1 46 18" stroke="#F59E0B" stroke-width="9" fill="none" stroke-linecap="round" />
+        <path d="M22 30 A14 14 0 0 1 46 18" stroke="#FDE047" stroke-width="3" fill="none" stroke-linecap="round" />
+      </svg>
+
+      <!-- Show Emblem Plate with Twirled Spaghetti -->
+      <div class="show-emblem" title="Кликни, чтобы подкинуть ещё пасты 🍝" id="btn-pasta-toss">
+        <svg viewBox="0 0 110 110" class="emblem-svg" aria-hidden="true">
+          <circle cx="55" cy="55" r="48" fill="#FFFBEB" stroke="#991B1B" stroke-width="3.5" />
+          <circle cx="55" cy="55" r="39" fill="none" stroke="#FDE68A" stroke-width="2" stroke-dasharray="4 3" />
+          <ellipse cx="55" cy="60" rx="25" ry="15" fill="#FACC15" />
+          <path d="M33 58 C42 48, 68 48, 77 58" stroke="#D97706" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <path d="M36 63 C46 54, 65 54, 74 63" stroke="#FEF08A" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <path d="M40 53 C49 44, 63 44, 70 53" stroke="#CA8A04" stroke-width="2.3" fill="none" stroke-linecap="round" />
+          <circle cx="55" cy="55" r="7" fill="#DC2626" />
+          <path d="M55 48 C59 41, 66 43, 62 49 C58 51, 55 50, 55 48 Z" fill="#16A34A" />
+          <path d="M26 24 L48 48" stroke="#78716C" stroke-width="3" stroke-linecap="round" />
+          <path d="M21 29 L27 23 M23 31 L29 25 M25 33 L31 27" stroke="#78716C" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <div class="show-kicker">Программа «Званый ужин» • Домашний спецвыпуск</div>
+      <h1 class="show-title">Званый ужин у Вики</h1>
+
+      <div class="event-meta-pills">
+        <span class="meta-pill pill-date">📅 Пятница, 11 декабря</span>
+        <span class="meta-pill pill-time">🕕 Основной сбор в 18:00</span>
+        <span class="meta-pill pill-place">🏠 На хате у Вики</span>
+      </div>
+
+      <p class="host-promise">
+        На столе будет много пасты, макарон и спагетти во всех видах. Обещаю: <strong>будет очень вкусно</strong>, душевно и без суеты - <strong>я вас всех безумно жду!</strong>
+      </p>
+
+      <!-- UPPERCASE DISCLAIMER -->
+      <div class="disclaimer-banner" role="alert">
+        <span class="disclaimer-kicker">⚠️ ВАЖНОЕ ПРАВИЛО ГОСТЯ ⚠️</span>
+        <div class="disclaimer-main-row">
+          <span class="disclaimer-icon" aria-hidden="true">🍝</span>
+          <span class="disclaimer-text">НАЖИМАТЬ ТОЛЬКО НА СВОЁ ИМЯ</span>
+          <span class="disclaimer-icon" aria-hidden="true">🍝</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- PASTA GARLAND DIVIDER -->
+    <div class="pasta-garland" aria-hidden="true">
+      <svg viewBox="0 0 640 44" preserveAspectRatio="xMidYMid meet">
+        <path d="M10 22 Q55 6 100 22 T190 22 T280 22 T370 22 T460 22 T550 22 T630 22" stroke="#EAB308" stroke-width="4" fill="none" stroke-linecap="round" />
+        <path d="M22 27 Q67 11 112 27 T202 27 T292 27 T382 27 T472 27 T562 27 T625 24" stroke="#FDE047" stroke-width="2.5" fill="none" stroke-linecap="round" />
+        <g transform="translate(92 22) rotate(-14)">
+          <path d="M-12 -7 L0 -2 L12 -7 L9 0 L12 7 L0 2 L-12 7 L-9 0 Z" fill="#FBBF24" stroke="#B45309" stroke-width="1.4" />
+        </g>
+        <path d="M204 28 A11 11 0 0 1 224 14" stroke="#F59E0B" stroke-width="8" fill="none" stroke-linecap="round" />
+        <path d="M204 28 A11 11 0 0 1 224 14" stroke="#FEF08A" stroke-width="3" fill="none" stroke-linecap="round" />
+        <rect x="308" y="10" width="24" height="24" rx="5" fill="#FBBF24" stroke="#B45309" stroke-width="1.6" stroke-dasharray="3 2" transform="rotate(12 320 22)" />
+        <g transform="translate(430 22) rotate(-20)">
+          <rect x="-14" y="-6" width="28" height="12" rx="4" fill="#F59E0B" stroke="#B45309" stroke-width="1.4" />
+          <line x1="-6" y1="-6" x2="-6" y2="6" stroke="#FEF08A" stroke-width="1.4" />
+          <line x1="2" y1="-6" x2="2" y2="6" stroke="#FEF08A" stroke-width="1.4" />
+        </g>
+        <g transform="translate(548 22) rotate(16)">
+          <path d="M-12 -7 L0 -2 L12 -7 L9 0 L12 7 L0 2 L-12 7 L-9 0 Z" fill="#FBBF24" stroke="#B45309" stroke-width="1.4" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- VIEW A: GUEST SELECTION -->
+    <section id="view-select" class="view-panel is-active" aria-labelledby="select-heading">
+      <div class="section-bar">
+        <h2 id="select-heading" class="section-title">Выбери свою карточку гостя</h2>
+        <span class="section-hint">Внутри - твоё личное приглашение</span>
+      </div>
+
+      <div class="guests-grid" id="guests-grid">
+        <button class="guest-card paper-card" data-guest="nikita" type="button">
+          <div class="guest-pasta-badge" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <g transform="rotate(-25 24 24)">
+                <rect x="8" y="16" width="32" height="14" rx="4" fill="#F59E0B" stroke="#B45309" stroke-width="1.8" />
+                <line x1="14" y1="16" x2="14" y2="30" stroke="#FDE047" stroke-width="1.5" />
+                <line x1="22" y1="16" x2="22" y2="30" stroke="#FDE047" stroke-width="1.5" />
+                <line x1="30" y1="16" x2="30" y2="30" stroke="#FDE047" stroke-width="1.5" />
+              </g>
+            </svg>
+          </div>
+          <svg class="card-spaghetti-accent" viewBox="0 0 80 40" aria-hidden="true">
+            <path d="M4 34 C24 12, 50 32, 76 10" stroke="#FACC15" stroke-width="4" fill="none" stroke-linecap="round" />
+            <path d="M12 38 C32 18, 56 36, 78 18" stroke="#EAB308" stroke-width="3" fill="none" stroke-linecap="round" />
+          </svg>
+          <div class="guest-meta">Гость №1 • Пенне</div>
+          <div class="guest-name">Никита</div>
+          <div class="guest-cta">Открыть приглашение →</div>
+        </button>
+
+        <button class="guest-card paper-card" data-guest="aliya" type="button">
+          <div class="guest-pasta-badge" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M8 14 L24 20 L40 14 L36 24 L40 34 L24 28 L8 34 L12 24 Z" fill="#FBBF24" stroke="#B45309" stroke-width="1.8" />
+              <circle cx="24" cy="24" r="3.5" fill="#D97706" />
+            </svg>
+          </div>
+          <svg class="card-spaghetti-accent" viewBox="0 0 80 40" aria-hidden="true">
+            <path d="M4 34 C24 12, 50 32, 76 10" stroke="#FACC15" stroke-width="4" fill="none" stroke-linecap="round" />
+            <path d="M12 38 C32 18, 56 36, 78 18" stroke="#EAB308" stroke-width="3" fill="none" stroke-linecap="round" />
+          </svg>
+          <div class="guest-meta">Гость №2 • Фарфалле</div>
+          <div class="guest-name">Алия</div>
+          <div class="guest-cta">Открыть приглашение →</div>
+        </button>
+
+        <button class="guest-card paper-card" data-guest="kamilla" type="button">
+          <div class="guest-pasta-badge" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M12 32 A14 14 0 0 1 36 16" stroke="#F59E0B" stroke-width="11" fill="none" stroke-linecap="round" />
+              <path d="M12 32 A14 14 0 0 1 36 16" stroke="#FDE68A" stroke-width="4" fill="none" stroke-linecap="round" />
+            </svg>
+          </div>
+          <svg class="card-spaghetti-accent" viewBox="0 0 80 40" aria-hidden="true">
+            <path d="M4 34 C24 12, 50 32, 76 10" stroke="#FACC15" stroke-width="4" fill="none" stroke-linecap="round" />
+            <path d="M12 38 C32 18, 56 36, 78 18" stroke="#EAB308" stroke-width="3" fill="none" stroke-linecap="round" />
+          </svg>
+          <div class="guest-meta">Гость №3 • Макарошки</div>
+          <div class="guest-name">Камилла</div>
+          <div class="guest-cta">Открыть приглашение →</div>
+        </button>
+
+        <button class="guest-card paper-card" data-guest="alexey" type="button">
+          <div class="guest-pasta-badge" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M10 28 C14 14, 34 14, 38 26 C38 35, 16 37, 16 26 C16 19, 30 19, 30 26" stroke="#EAB308" stroke-width="3.4" fill="none" stroke-linecap="round" />
+              <circle cx="24" cy="25" r="3.5" fill="#DC2626" />
+            </svg>
+          </div>
+          <svg class="card-spaghetti-accent" viewBox="0 0 80 40" aria-hidden="true">
+            <path d="M4 34 C24 12, 50 32, 76 10" stroke="#FACC15" stroke-width="4" fill="none" stroke-linecap="round" />
+            <path d="M12 38 C32 18, 56 36, 78 18" stroke="#EAB308" stroke-width="3" fill="none" stroke-linecap="round" />
+          </svg>
+          <div class="guest-meta">Гость №4 • Спагетти</div>
+          <div class="guest-name">Алексей</div>
+          <div class="guest-cta">Открыть приглашение →</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW B: PERSONAL INVITATION CARD -->
+    <section id="view-invite" class="view-panel" aria-live="polite">
+      <div class="invite-card paper-card">
+        <svg class="invite-pasta-corner-tr" viewBox="0 0 90 90" aria-hidden="true">
+          <path d="M84 68 C62 42, 42 52, 24 12" stroke="#FACC15" stroke-width="4.2" fill="none" stroke-linecap="round" />
+          <path d="M74 78 C52 54, 34 62, 14 24" stroke="#EAB308" stroke-width="3.4" fill="none" stroke-linecap="round" />
+          <path d="M52 24 A10 10 0 0 1 70 14" stroke="#F59E0B" stroke-width="7" fill="none" stroke-linecap="round" />
+        </svg>
+
+        <div class="invite-tv-strip">
+          <span id="invite-episode-tag">МЕНЮ И ПРИГЛАШЕНИЕ ДЛЯ ГОСТЯ</span>
+          <span class="invite-score">Вкусность: 100/100</span>
+        </div>
+
+        <div class="invite-top">
+          <div>
+            <div class="invite-reminder-cap">НАПОМИНАНИЕ: НАЖИМАТЬ ТОЛЬКО НА СВОЁ ИМЯ</div>
+            <h2 id="invite-guest-title" class="invite-guest-title">Имя гостя</h2>
+          </div>
+          <div id="invite-time-badge" class="invite-time-badge">18:00</div>
+        </div>
+
+        <div class="invite-divider" aria-hidden="true">
+          <svg viewBox="0 0 420 26" preserveAspectRatio="none">
+            <path d="M0 13 Q35 2 70 13 T140 13 T210 13 T280 13 T350 13 T420 13" stroke="#EAB308" stroke-width="3.2" fill="none" stroke-linecap="round" />
+            <path d="M0 18 Q35 7 70 18 T140 18 T210 18 T280 18 T350 18 T420 18" stroke="#FDE047" stroke-width="2" fill="none" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <p id="invite-message" class="invite-message"></p>
+
+        <div id="invite-highlights" class="invite-highlights"></div>
+
+        <div class="invite-footer-note">
+          <span>🍝</span>
+          <span>Пятница, 11 декабря • Хата Вики • Будет вкусно, и я вас очень жду!</span>
+        </div>
+
+        <div id="rsvp-stamp" class="rsvp-stamp" hidden>ПРИГЛАШЕНИЕ ПРИНЯТО 🍝</div>
+
+        <div class="invite-actions">
+          <button id="btn-confirm-rsvp" class="btn-primary" type="button">
+            Подтвердить, что буду 🍝
+          </button>
+          <button id="btn-back-list" class="btn-secondary" type="button">
+            ← Вернуться к именам
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <span>Спецвыпуск «Званого ужина» у Вики • 11 декабря • Повышенная концентрация спагетти и макарон 🍝</span>
+  </footer>
+
+  <!-- Entry Disclaimer Popup -->
+  <div id="entry-disclaimer-modal" class="entry-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="entry-modal-title">
+    <div class="entry-modal-card">
+      <svg class="entry-modal-pasta" viewBox="0 0 90 90" aria-hidden="true">
+        <path d="M84 68 C62 42, 42 52, 24 12" stroke="#FACC15" stroke-width="4.5" fill="none" stroke-linecap="round" />
+        <path d="M74 78 C52 54, 34 62, 14 24" stroke="#EAB308" stroke-width="3.5" fill="none" stroke-linecap="round" />
+        <g transform="translate(36 46) rotate(-18)">
+          <path d="M-11 -6 L0 -2 L11 -6 L8 0 L11 6 L0 2 L-11 6 L-8 0 Z" fill="#FBBF24" stroke="#B45309" stroke-width="1.2" />
+        </g>
+      </svg>
+      <div class="entry-modal-badge">⚠️ ВАЖНЫЙ ДИСКЛЕЙМЕР ⚠️</div>
+      <h2 id="entry-modal-title" class="entry-modal-title">НАЖИМАТЬ ТОЛЬКО НА СВОЁ ИМЯ</h2>
+      <p class="entry-modal-desc">
+        Внутри каждой карточки - персональное приглашение на званый ужин к Вике (пятница, 11 декабря). Будет очень вкусно, всех жду!
+      </p>
+      <button id="btn-close-entry-modal" class="entry-modal-btn" type="button">
+        Понятно, открываю только своё 🍝
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_RSVP_KEY = "zvanny_uzhin_rsvp_v1";
+
+      const GUESTS = {
+        nikita: {
+          name: "Никита",
+          episodeTag: "ПЕРСОНАЛЬНОЕ ПРИГЛАШЕНИЕ • НИКИТА",
+          timeBadge: "⏰ Пт, 11 дек • 18:00",
+          message:
+            "Никита, жду тебя в пятницу 11 декабря к 18:00 у себя на хате! Удобнее всего доехать на метро. Предлагаю захватить с собой Ягерь - событие реально значимое, спешл фор ми. Обещаю, будет очень вкусно, с горой пасты и отличной компанией. Очень тебя жду!",
+          highlights: [
+            { text: "🚇 Лучше на метро", special: false },
+            { text: "🥃 Взять Ягерь", special: true },
+            { text: "✨ Значимое событие спешл фор ми", special: true },
+            { text: "🍝 Будет вкусно", special: false }
+          ]
+        },
+        aliya: {
+          name: "Алия",
+          episodeTag: "ПЕРСОНАЛЬНОЕ ПРИГЛАШЕНИЕ • АЛИЯ",
+          timeBadge: "⏰ Пт, 11 дек • 18:00",
+          message:
+            "Алия, ты легенда! Жду тебя в пятницу 11 декабря к 18:00 на очень значимый для меня вечер с сюрпризом. И давай сразу с ночёвкой, потому что я безумно соскучилась и у нас точно есть, что обсудить. Посылаю тебе чмок, обещаю вкуснейший ужин - очень-очень жду!",
+          highlights: [
+            { text: "🎁 Значимый вечер с сюрпризом", special: true },
+            { text: "🌙 Оставайся на ночёвку", special: true },
+            { text: "💋 Чмок легенде", special: false },
+            { text: "🍝 Будет вкусно", special: false }
+          ]
+        },
+        kamilla: {
+          name: "Камилла",
+          episodeTag: "ПЕРСОНАЛЬНОЕ ПРИГЛАШЕНИЕ • КАМИЛЛА",
+          timeBadge: "🏠 Уже со мной в квартире",
+          message:
+            "Камилла, ты в пятницу 11 декабря и так будешь со мной в квартире, поэтому маршрут простой - от дивана до стола к 18:00. Но официальное приглашение на званый ужин и море пасты всё равно в силе! Посылаю тебе чмок в пупок, будет вкусно и очень уютно!",
+          highlights: [
+            { text: "🏠 Главный резидент хаты", special: false },
+            { text: "💋 Чмок в пупок", special: true },
+            { text: "🍝 Безлимит макарон", special: false },
+            { text: "🔥 Пятница, 11 декабря", special: false }
+          ]
+        },
+        alexey: {
+          name: "Алексей",
+          episodeTag: "ПЕРСОНАЛЬНОЕ ПРИГЛАШЕНИЕ • АЛЕКСЕЙ",
+          timeBadge: "⏰ Пт, 11 дек • 17:30",
+          message:
+            "Лёша, для тебя особый тайминг: жду тебя в пятницу 11 декабря к 17:30, чтобы ты спокойно успел доделать все свои дела и приехал вовремя к основному сбору. Ты пупуня, и этот значимый вечер я очень хочу начать именно с тобой. Обещаю, будет безумно вкусно, очень жду!",
+          highlights: [
+            { text: "⏰ Спец-время: 17:30", special: true },
+            { text: "🧸 Ты пупуня", special: true },
+            { text: "❤️ Жду тебя больше всех", special: false },
+            { text: "🍝 Будет вкусно", special: false }
+          ]
+        }
+      };
+
+      const PASTA_SVGS = [
+        `<svg viewBox="0 0 48 48" width="44" height="44"><path d="M7 14 L24 20 L41 14 L36 24 L41 34 L24 28 L7 34 L12 24 Z" fill="#FBBF24" stroke="#B45309" stroke-width="1.8"/><circle cx="24" cy="24" r="3.2" fill="#D97706"/></svg>`,
+        `<svg viewBox="0 0 48 48" width="40" height="40"><path d="M12 33 A14 14 0 0 1 36 15" stroke="#F59E0B" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M12 33 A14 14 0 0 1 36 15" stroke="#FDE68A" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`,
+        `<svg viewBox="0 0 48 48" width="42" height="42"><g transform="rotate(-20 24 24)"><rect x="8" y="17" width="32" height="14" rx="4" fill="#F59E0B" stroke="#B45309" stroke-width="1.6"/><line x1="15" y1="17" x2="15" y2="31" stroke="#FEF08A" stroke-width="1.5"/><line x1="23" y1="17" x2="23" y2="31" stroke="#FEF08A" stroke-width="1.5"/><line x1="31" y1="17" x2="31" y2="31" stroke="#FEF08A" stroke-width="1.5"/></g></svg>`,
+        `<svg viewBox="0 0 60 32" width="54" height="28"><path d="M4 16 Q16 4 28 16 T54 16" stroke="#EAB308" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M4 23 Q16 11 28 23 T54 23" stroke="#FDE047" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+        `<svg viewBox="0 0 48 48" width="38" height="38"><path d="M12 12 C22 10, 14 20, 26 20 C36 20, 24 30, 36 34" stroke="#D97706" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M12 12 C22 10, 14 20, 26 20 C36 20, 24 30, 36 34" stroke="#FDE047" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+        `<svg viewBox="0 0 48 48" width="38" height="38"><rect x="10" y="10" width="28" height="28" rx="6" fill="#FBBF24" stroke="#B45309" stroke-width="1.8" stroke-dasharray="4 2"/><circle cx="24" cy="24" r="6" fill="#FDE68A"/></svg>`
+      ];
+
+      const PASTA_SPOTS = [
+        { top: "5%", left: "2%", rot: -18 },
+        { top: "8%", left: "90%", rot: 22 },
+        { top: "13%", left: "14%", rot: 32 },
+        { top: "15%", left: "82%", rot: -26 },
+        { top: "22%", left: "4%", rot: 14 },
+        { top: "26%", left: "92%", rot: -28 },
+        { top: "33%", left: "1%", rot: 35 },
+        { top: "36%", left: "85%", rot: -42 },
+        { top: "43%", left: "5%", rot: -14 },
+        { top: "48%", left: "91%", rot: -15 },
+        { top: "53%", left: "2%", rot: 24 },
+        { top: "58%", left: "87%", rot: 19 },
+        { top: "63%", left: "6%", rot: -32 },
+        { top: "66%", left: "93%", rot: 26 },
+        { top: "71%", left: "4%", rot: 12 },
+        { top: "75%", left: "3%", rot: 18 },
+        { top: "79%", left: "89%", rot: -22 },
+        { top: "83%", left: "12%", rot: -20 },
+        { top: "86%", left: "52%", rot: -8 },
+        { top: "89%", left: "7%", rot: -12 },
+        { top: "91%", left: "86%", rot: 24 },
+        { top: "93%", left: "31%", rot: 16 },
+        { top: "94%", left: "69%", rot: -18 },
+        { top: "41%", left: "48%", rot: 9 }
+      ];
+
+      let activeGuestId = null;
+      const rsvpState = loadRsvpState();
+
+      function loadRsvpState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_RSVP_KEY) || "{}");
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveRsvp(guestId) {
+        rsvpState[guestId] = true;
+        try {
+          localStorage.setItem(STORAGE_RSVP_KEY, JSON.stringify(rsvpState));
+        } catch (_) {
+          // Ignore storage failures
+        }
+      }
+
+      function populateBackgroundPasta() {
+        const layer = document.getElementById("pasta-bg-layer");
+        if (!layer) return;
+        PASTA_SPOTS.forEach((spot, idx) => {
+          const node = document.createElement("div");
+          node.className = "bg-pasta-piece";
+          node.style.top = spot.top;
+          node.style.left = spot.left;
+          node.style.setProperty("--rot", `${spot.rot}deg`);
+          node.style.animationDuration = `${4 + (idx % 4) * 1.1}s`;
+          node.style.animationDelay = `-${(idx * 0.7) % 4}s`;
+          node.innerHTML = PASTA_SVGS[idx % PASTA_SVGS.length];
+          layer.appendChild(node);
+        });
+      }
+
+      function tossPastaBurst(originX, originY, count = 16) {
+        const burstLayer = document.getElementById("pasta-burst-layer");
+        if (!burstLayer) return;
+        for (let i = 0; i < count; i += 1) {
+          const item = document.createElement("div");
+          item.className = "burst-pasta";
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          const dist = 70 + Math.random() * 130;
+          item.style.left = `${originX}px`;
+          item.style.top = `${originY}px`;
+          item.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+          item.style.setProperty("--ty", `${Math.sin(angle) * dist + 70}px`);
+          item.style.setProperty("--tr", `${Math.round((Math.random() - 0.5) * 320)}deg`);
+          item.innerHTML = PASTA_SVGS[i % PASTA_SVGS.length];
+          burstLayer.appendChild(item);
+          setTimeout(() => item.remove(), 1600);
+        }
+      }
+
+      function openGuestInvite(guestId) {
+        const data = GUESTS[guestId];
+        if (!data) return;
+        activeGuestId = guestId;
+
+        document.getElementById("invite-episode-tag").textContent = data.episodeTag;
+        document.getElementById("invite-guest-title").textContent = data.name;
+        document.getElementById("invite-time-badge").textContent = data.timeBadge;
+        document.getElementById("invite-message").textContent = data.message;
+
+        const highlightsEl = document.getElementById("invite-highlights");
+        highlightsEl.innerHTML = data.highlights
+          .map(
+            (h) => `<span class="highlight-chip ${h.special ? "is-special" : ""}">${escapeHtml(h.text)}</span>`
+          )
+          .join("");
+
+        syncRsvpUi();
+
+        document.getElementById("view-select").classList.remove("is-active");
+        document.getElementById("view-invite").classList.add("is-active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function syncRsvpUi() {
+        const confirmed = Boolean(activeGuestId && rsvpState[activeGuestId]);
+        const stamp = document.getElementById("rsvp-stamp");
+        const btn = document.getElementById("btn-confirm-rsvp");
+        stamp.hidden = !confirmed;
+        btn.textContent = confirmed ? "Ура, ждём пятницу! (ещё пасты 🍝)" : "Подтвердить, что буду 🍝";
+      }
+
+      function backToGuestList() {
+        activeGuestId = null;
+        document.getElementById("view-invite").classList.remove("is-active");
+        document.getElementById("view-select").classList.add("is-active");
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function init() {
+        populateBackgroundPasta();
+
+        const entryModal = document.getElementById("entry-disclaimer-modal");
+        const closeEntryBtn = document.getElementById("btn-close-entry-modal");
+        function dismissEntryModal() {
+          if (entryModal && !entryModal.hidden) {
+            entryModal.hidden = true;
+          }
+        }
+        if (closeEntryBtn) {
+          closeEntryBtn.addEventListener("click", (ev) => {
+            const rect = ev.currentTarget.getBoundingClientRect();
+            tossPastaBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+            dismissEntryModal();
+          });
+        }
+        if (entryModal) {
+          entryModal.addEventListener("click", (ev) => {
+            if (ev.target === entryModal) dismissEntryModal();
+          });
+        }
+        document.addEventListener("keydown", (ev) => {
+          if (ev.key === "Escape") dismissEntryModal();
+        });
+
+        document.getElementById("guests-grid").addEventListener("click", (ev) => {
+          const card = ev.target.closest(".guest-card");
+          if (!card) return;
+          openGuestInvite(card.dataset.guest);
+        });
+
+        document.getElementById("btn-back-list").addEventListener("click", backToGuestList);
+
+        document.getElementById("btn-confirm-rsvp").addEventListener("click", (ev) => {
+          if (!activeGuestId) return;
+          saveRsvp(activeGuestId);
+          syncRsvpUi();
+          const rect = ev.currentTarget.getBoundingClientRect();
+          tossPastaBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+        });
+
+        document.getElementById("btn-pasta-toss").addEventListener("click", (ev) => {
+          const rect = ev.currentTarget.getBoundingClientRect();
+          tossPastaBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+</body>
+</html>
